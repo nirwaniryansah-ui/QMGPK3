@@ -1,0 +1,6 @@
+{
+  "name": "K3 QM-GP",
+  "description": "Aplikasi K3 Divisi QM-GP Departemen Quality Management PT. TTRI untuk identifikasi bahaya, pelaporan kondisi karyawan, notifikasi real-time, dan analitik manajemen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

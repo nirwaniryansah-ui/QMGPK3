@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil karyawan Divisi QM-GP Departemen Quality Management PT. TTRI",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID pemilik profil" },
+        "fullName": { "type": "string", "description": "Nama lengkap karyawan" },
+        "employeeNik": { "type": "string", "description": "Nomor Induk Karyawan (NIK)" },
+        "division": { "type": "string", "description": "Divisi kerja (default QM-GP)" },
+        "department": { "type": "string", "description": "Departemen (default Quality Management)" },
+        "company": { "type": "string", "description": "Perusahaan (PT. TTRI)" },
+        "position": { "type": "string", "description": "Jabatan / peran di unit kerja" },
+        "notificationsEnabled": { "type": "boolean", "description": "Status aktif notifikasi real-time K3" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp pembuatan profil" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp pembaruan profil" }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "employeeNik",
+        "division",
+        "department",
+        "company",
+        "position",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HazardReport": {
+      "title": "HazardReport",
+      "description": "Laporan identifikasi sumber bahaya K3 di lokasi kerja inspeksi slab baja Divisi QM-GP PT. TTRI",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "reporterName": { "type": "string" },
+        "reporterNik": { "type": "string" },
+        "division": { "type": "string" },
+        "department": { "type": "string" },
+        "locationZone": { "type": "string" },
+        "specificSpot": { "type": "string" },
+        "hazardCategory": {
+          "type": "string",
+          "enum": ["FISIK", "KIMIA", "BIOLOGI", "ERGONOMI", "MEKANIK_LISTRIK", "PSIKOSOSIAL"]
+        },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "likelihoodScore": { "type": "integer" },
+        "severityScore": { "type": "integer" },
+        "riskScore": { "type": "integer" },
+        "riskLevel": { "type": "string", "enum": ["RENDAH", "SEDANG", "TINGGI", "KRITIS"] },
+        "controlMeasure": { "type": "string" },
+        "status": { "type": "string", "enum": ["TERBUKA", "DALAM_PENANGANAN", "SELESAI"] },
+        "hasPhotoEvidence": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "participantUids", "reporterName", "reporterNik", "division",
+        "department", "locationZone", "specificSpot", "hazardCategory", "title",
+        "description", "likelihoodScore", "severityScore", "riskScore", "riskLevel",
+        "controlMeasure", "status", "hasPhotoEvidence", "createdAt", "updatedAt"
+      ]
+    },
+    "EmployeeCondition": {
+      "title": "EmployeeCondition",
+      "description": "Laporan kondisi kesehatan, kelelahan, dan kepatuhan APD karyawan per lokasi kerja",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "employeeName": { "type": "string" },
+        "employeeNik": { "type": "string" },
+        "division": { "type": "string" },
+        "department": { "type": "string" },
+        "locationZone": { "type": "string" },
+        "shift": { "type": "string", "enum": ["SHIFT_1", "SHIFT_2", "SHIFT_3", "NON_SHIFT"] },
+        "healthStatus": {
+          "type": "string",
+          "enum": ["FIT_BEKERJA", "PERLU_PERHATIAN", "TIDAK_FIT", "INSIDEN_MEDIS"]
+        },
+        "fatigueLevel": { "type": "integer" },
+        "apdCompliant": { "type": "boolean" },
+        "symptoms": { "type": "string" },
+        "actionTaken": { "type": "string" },
+        "status": { "type": "string", "enum": ["TERCATAT", "DITINDAKLANJUTI", "SELESAI"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "participantUids", "employeeName", "employeeNik", "division",
+        "department", "locationZone", "shift", "healthStatus", "fatigueLevel",
+        "apdCompliant", "symptoms", "actionTaken", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "SafetyNotification": {
+      "title": "SafetyNotification",
+      "description": "Notifikasi real-time K3 untuk temuan bahaya dan kondisi karyawan Divisi QM-GP",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "sourceType": { "type": "string", "enum": ["BAHAYA", "KONDISI_KARYAWAN", "SISTEM_K3"] },
+        "sourceId": { "type": "string" },
+        "severity": { "type": "string", "enum": ["INFO", "PERINGATAN", "KRITIS"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "locationZone": { "type": "string" },
+        "division": { "type": "string" },
+        "department": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "participantUids", "sourceType", "sourceId", "severity",
+        "title", "message", "locationZone", "division", "department",
+        "readFlag", "createdAt", "updatedAt"
+      ]
+    },
+    "K3Document": {
+      "title": "K3Document",
+      "description": "Dokumen resmi K3 (SOP, IK, JSA, Kebijakan, Tanggap Darurat) yang dapat dibaca seluruh karyawan dan diperbarui oleh Administrator",
+      "type": "object",
+      "properties": {
+        "docNumber": { "type": "string", "description": "Nomor dokumen resmi K3" },
+        "title": { "type": "string", "description": "Judul dokumen K3" },
+        "category": {
+          "type": "string",
+          "enum": ["SOP", "IK", "JSA", "KEBIJAKAN", "DARURAT", "APD"]
+        },
+        "version": { "type": "string", "description": "Versi / revisi dokumen" },
+        "summary": { "type": "string", "description": "Ringkasan isi dokumen" },
+        "content": { "type": "string", "description": "Isi lengkap panduan K3" },
+        "effectiveDate": { "type": "string", "description": "Tanggal berlaku (YYYY-MM-DD atau teks)" },
+        "referenceUrl": { "type": "string", "description": "Tautan dokumen eksternal opsional (PDF/Drive)" },
+        "updatedByUid": { "type": "string", "description": "UID administrator pembuat/pembaru" },
+        "updatedByName": { "type": "string", "description": "Nama administrator pembuat/pembaru" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "docNumber", "title", "category", "version", "summary", "content",
+        "effectiveDate", "updatedByUid", "updatedByName", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil karyawan Divisi QM-GP PT. TTRI"
+    },
+    "/hazard_reports/{hazardId}": {
+      "schema": { "$ref": "#/entities/HazardReport" },
+      "description": "Identifikasi sumber bahaya di lokasi kerja pemeriksaan slab baja"
+    },
+    "/employee_conditions/{reportId}": {
+      "schema": { "$ref": "#/entities/EmployeeCondition" },
+      "description": "Pelaporan kondisi kesehatan dan kesiapan kerja karyawan"
+    },
+    "/safety_notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/SafetyNotification" },
+      "description": "Aliran notifikasi real-time K3 divisi dan departemen"
+    },
+    "/k3_documents/{docId}": {
+      "schema": { "$ref": "#/entities/K3Document" },
+      "description": "Pustaka dokumen K3 (baca oleh semua karyawan, kelola oleh Administrator)"
+    }
+  }
+}

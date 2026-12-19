@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">K3 QM-GP</string>
+    <string name="company_name">PT. TTRI</string>
+    <string name="division_badge">DIVISI QM-GP • QUALITY MANAGEMENT</string>
+    <string name="auth_title">Keselamatan &amp; Kesehatan Kerja</string>
+    <string name="auth_subtitle">Sistem identifikasi sumber bahaya, pemantauan kondisi karyawan, notifikasi real-time, dan analitik manajemen untuk Divisi QM-GP PT. TTRI.</string>
+    <string name="auth_google_button">Masuk dengan Akun Google</string>
+    <string name="auth_hint">Terhubung langsung ke database Firestore divisi &amp; departemen dengan keamanan akun terverifikasi.</string>
+    <string name="nav_dashboard">Analitik</string>
+    <string name="nav_hazards">Bahaya</string>
+    <string name="nav_conditions">Kondisi</string>
+    <string name="nav_alerts">Alert</string>
+    <string name="nav_profile">Profil</string>
+    <string name="cd_app_hero">Ilustrasi pusat kendali keselamatan kerja K3 QM-GP</string>
+    <string name="cd_add_hazard">Tambah laporan bahaya</string>
+    <string name="cd_add_condition">Tambah laporan kondisi karyawan</string>
+    <string name="cd_mark_read">Tandai sudah dibaca</string>
+    <string name="cd_delete_item">Hapus laporan</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_close">Tutup</string>
+    <string name="cd_filter">Filter data</string>
+    <string name="cd_notification_bell">Notifikasi real-time K3</string>
+    <string name="cd_pick_photo">Pilih foto bukti temuan</string>
+    <string name="cd_sign_out">Keluar dari akun</string>
+    <string name="cd_forward_report">Teruskan laporan ke pihak terkait</string>
+    <string name="cd_send_whatsapp">Kirim laporan lewat WhatsApp</string>
+    <string name="cd_call_contact">Hubungi nomor telepon</string>
+    <string name="cd_copy_report">Salin ringkasan laporan</string>
+</resources>
